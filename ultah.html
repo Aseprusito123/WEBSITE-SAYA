@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Selamat Ulang Tahun</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #74ebd5, #acb6e5, #fbc2eb);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .container {
+        position: absolute;
+        top: 40%;
+        width: 100%;
+        transform: translateY(-50%);
+    }
+
+    h1 {
+        font-size: 48px;
+        color: #000;
+        text-shadow: 1px 1px 5px rgba(255,255,255,0.6);
+    }
+
+    p {
+        font-size: 22px;
+        color: #000;
+        min-height: 30px;
+        text-shadow: 1px 1px 4px rgba(255,255,255,0.5);
+    }
+
+    /* 🌧️ HUJAN BIRU */
+    .rain {
+        position: absolute;
+        width: 3px;
+        height: 25px;
+        background: linear-gradient(to bottom, #00c6ff, #0072ff);
+        top: -30px;
+        border-radius: 5px;
+        box-shadow: 0 0 8px rgba(0, 150, 255, 0.8);
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1> Assalamualaikum</h1>
+    <p id="text"></p>
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // 🌧️ HUJAN BIRU
+    function createRain() {
+        const rain = document.createElement("div");
+        rain.classList.add("rain");
+
+        rain.style.left = Math.random() * window.innerWidth + "px";
+        rain.style.animationDuration = (0.5 + Math.random()) + "s";
+        rain.style.opacity = 0.7 + Math.random() * 0.3;
+
+        document.body.appendChild(rain);
+
+        setTimeout(() => {
+            rain.remove();
+        }, 3000);
+    }
+
+    setInterval(createRain, 15);
+
+    // 💬 TEKS BIJAK
+    const messages = [
+        "Teman-teman ...",
+        "Rasanya nggak mudah buat menyampaikan ini, tapi aku ingin mengucapkan perpisahan karena aku akan pindah kerja ke tempat yang baru..",
+        "Banyak sekali kenangan, cerita, dan pelajaran yang aku dapat selama bersama kalian di sini..",
+        "Terima kasih untuk kebersamaan, dukungan, dan tawa yang sudah kita lewati bersama..",
+        "Dan setiap langkah membawa harapan baru.",
+        "Kalian bukan hanya rekan kerja.",
+        "tapi juga jadi bagian penting dalam perjalanan hidupku." ,
+        "Semoga ke depannya kita semua semakin sukses di jalan masing-masing....",
+        "Jangan putus komunikasi ya, aku akan selalu ingat kalian." ,
+        "Sampai jumpa lagi di kesempatan lain 🙏"
+
+    ];
+
+    let i = 0;
+    let j = 0;
+    const speed = 50;
+    const textEl = document.getElementById("text");
+
+    function typeWriter() {
+        if (i < messages.length) {
+            if (j < messages[i].length) {
+                textEl.innerHTML += messages[i].charAt(j);
+                j++;
+                setTimeout(typeWriter, speed);
+            } else {
+                textEl.innerHTML += "<br><br>";
+                i++;
+                j = 0;
+                setTimeout(typeWriter, 900);
+            }
+        }
+    }
+
+    typeWriter();
+</script>
+
+</body>
+</html>
